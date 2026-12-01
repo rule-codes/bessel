@@ -1,0 +1,10 @@
+description: "Bessel functions of the first kind for Swift: the value, the slope and the zeros of J of any whole order."
+topics:
+  - primitives
+  - bessel
+  - special-functions
+  - mathematics
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
