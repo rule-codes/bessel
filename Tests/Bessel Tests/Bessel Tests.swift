@@ -30,7 +30,7 @@ extension `Bessel Tests`.Values {
 
     @Test(arguments: [0.3, 2.0, 7.5, 24.0, 26.0, 80.0, 400.0])
     func `Neighbouring orders obey the recurrence`(x: Double) {
-        (UInt(1)...30).forEach { n in
+        for n in UInt(1)...30 {
             let left = Bessel.First<Double>(order: Cardinal(n - 1)).value(at: x) + Bessel.First<Double>(order: Cardinal(n + 1)).value(at: x)
             let right = 2 * Double(n) / x * Bessel.First<Double>(order: Cardinal(n)).value(at: x)
             #expect((left - right).magnitude <= 1e-12 * Swift.max(1, 2 * Double(n) / x))
