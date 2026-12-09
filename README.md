@@ -1,6 +1,6 @@
 # bessel
 
-Use this package when you need a Bessel function of the first kind: the shape of a vibrating circular membrane, the far field of a round piston, the sidebands of a frequency-modulated tone. Start from `Bessel.First<Scalar>(order:)`, the function J of a whole order of zero or more, a `Cardinal` of swift-cardinal, and ask for its `value(at:)`, its `slope(at:)` or its first positive `zeros(_:)`. The scalar supplies `sin` and `cos` through `Trigonometry.Circular`; this package conforms no type. Orders that are not whole numbers, and the functions of the second kind, are not here yet.
+Use this package when you need a Bessel function of the first kind: the shape of a vibrating circular membrane, the far field of a round piston, the sidebands of a frequency-modulated tone. Start from `Bessel.First<Scalar>(order:)`, the function J of a whole order of zero or more, a `Cardinal` of cardinal, and ask for its `value(at:)`, its `slope(at:)` or its first positive `zeros(_:)`. The scalar supplies `sin` and `cos` through `Trigonometry.Circular`; this package conforms no type. Orders that are not whole numbers, and the functions of the second kind, are not here yet.
 
 ## Laws
 
