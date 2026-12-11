@@ -59,6 +59,22 @@ extension `Bessel Tests`.Values {
         }
     }
 
+    @Test func `An order above Int.max is taken as Int.max`() {
+        for x in [0.5, 2.0] {
+            #expect(Bessel.First<Double>(order: .max).value(at: x) == Bessel.First<Double>(order: Cardinal(UInt(Int.max))).value(at: x))
+        }
+    }
+
+    @Test func `The slope is half the difference of the orders below and above`() {
+        for order: UInt in [1, 2, 7] {
+            for x in [0.4, 5.0, 31.0] {
+                let below = Bessel.First<Double>(order: Cardinal(order - 1)).value(at: x)
+                let above = Bessel.First<Double>(order: Cardinal(order + 1)).value(at: x)
+                #expect(close(Bessel.First<Double>(order: Cardinal(order)).slope(at: x), (below - above) / 2))
+            }
+        }
+    }
+
     @Test func `Not a number stays so and infinity gives zero`() {
         #expect(Bessel.First<Double>(order: 2).value(at: .nan).isNaN)
         #expect(Bessel.First<Double>(order: 2).value(at: .infinity) == 0)
@@ -102,6 +118,17 @@ extension `Bessel Tests`.Zeros {
                 }
             }
             #expect(zeros[0] > Double(order))
+        }
+    }
+
+    @Test func `Each zero is the upper of two neighbouring scalars that bracket the sign change`() {
+        for order: UInt in [0, 1, 7] {
+            let function = Bessel.First<Double>(order: Cardinal(order))
+            for zero in function.zeros(10) {
+                let at = function.value(at: zero)
+                let below = function.value(at: zero.nextDown)
+                #expect(at == 0 || (at < 0) != (below < 0))
+            }
         }
     }
 
