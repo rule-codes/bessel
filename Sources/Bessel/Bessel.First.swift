@@ -37,7 +37,7 @@ extension Bessel.First {
         let n = UInt(Int(clamping: order))
         let even = self
         var zeros: [Scalar] = []
-        zeros.reserveCapacity(count)
+        zeros.reserve(minimum: count)
         var low: Scalar = n == 0 ? 1 / 2 : Scalar(n)
         var below = even.value(at: low)
         while zeros.count < Int(clamping: count) {
