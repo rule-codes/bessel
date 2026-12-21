@@ -4,6 +4,13 @@ Use this package when you need a Bessel function of the first kind: the shape of
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/bessel", branch: "main")`
+- `.product(name: "Bessel", package: "bessel")`
+
 ## Products
 
 - `Bessel` (library)
