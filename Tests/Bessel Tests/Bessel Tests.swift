@@ -65,6 +65,12 @@ extension `Bessel Tests`.Values {
         }
     }
 
+    @Test func `The slope of the largest order is that of Int.max`() {
+        for x in [0.5, 2.0] {
+            #expect(Bessel.First<Double>(order: .max).slope(at: x) == Bessel.First<Double>(order: Cardinal(UInt(Int.max))).slope(at: x))
+        }
+    }
+
     @Test func `The slope is half the difference of the orders below and above`() {
         for order: UInt in [1, 2, 7] {
             for x in [0.4, 5.0, 31.0] {

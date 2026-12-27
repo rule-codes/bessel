@@ -13,9 +13,11 @@ extension Bessel.First: Hashable {}
 extension Bessel.First: Sendable {}
 
 extension Bessel.First {
+    private var index: UInt { Swift.min(UInt(order), UInt(Int.max)) }
+
     public func value(at x: Scalar) -> Scalar {
         guard !x.isNaN else { return .nan }
-        let n = UInt(Int(clamping: order))
+        let n = index
         let flipped = n % 2 == 1 && x < 0
         let size = x.magnitude
         guard size.isFinite else { return 0 }
@@ -28,17 +30,17 @@ extension Bessel.First {
     }
 
     public func slope(at x: Scalar) -> Scalar {
-        let above = Self(order: order + 1).value(at: x)
-        guard UInt(Int(clamping: order)) > 0 else { return -above }
-        return (Self(order: Cardinal(UInt(Int(clamping: order)) - 1)).value(at: x) - above) / 2
+        let n = index
+        let above = Self(order: order.add.saturating(.one)).value(at: x)
+        guard n > 0 else { return -above }
+        return (Self(order: Cardinal(n - 1)).value(at: x) - above) / 2
     }
 
     public func zeros(_ count: Cardinal) -> [Scalar] {
-        let n = UInt(Int(clamping: order))
         let even = self
         var zeros: [Scalar] = []
-        zeros.reserve(minimum: count)
-        var low: Scalar = n == 0 ? 1 / 2 : Scalar(n)
+        zeros.reserveCapacity(Swift.min(Int(clamping: count), 1 << 16))
+        var low = Scalar(index)
         var below = even.value(at: low)
         while zeros.count < Int(clamping: count) {
             var high = low + 1 / 2
@@ -94,13 +96,11 @@ extension Bessel.First {
             var p: Scalar = 1
             var q: Scalar = 0
             var term: Scalar = 1
-            var last = Scalar.infinity
             var k = 1
             while k < 60 {
                 let odd = Scalar(2 * k - 1)
                 term *= (mu - odd * odd) / (Scalar(k) * 8 * x)
-                guard term.magnitude < last, term.magnitude > Scalar.ulpOfOne / 16 else { break }
-                last = term.magnitude
+                guard 1 + 8 * term.magnitude != 1 else { break }
                 switch k % 4 {
                 case 1: q += term
                 case 2: p -= term
@@ -138,8 +138,9 @@ extension Bessel.First {
     }
 
     static func backward(_ n: UInt, _ x: Scalar) -> Scalar {
-        let reach = Swift.min(Swift.max(Double(n), Double(x), 1), 1e15)
-        let top = 2 * ((Int(reach) + 22 + Int((160 * reach).squareRoot())) / 2)
+        let reach = Swift.min(Swift.max(Double(n), Double(x), 1), 1e15, Double(Int.max / 4))
+        let order = Int(clamping: n)
+        let top = 2 * (Int(reach.rounded(.down) + 22 + (160 * reach).squareRoot().rounded(.down)) / 2)
         let large = Scalar.greatestFiniteMagnitude.squareRoot() / 4
         var above: Scalar = 0
         var current: Scalar = 1 / large
@@ -157,7 +158,7 @@ extension Bessel.First {
                 sum /= large
             }
             k -= 1
-            if UInt(k) == n { answer = current }
+            if k == order { answer = current }
             if k % 2 == 0 { sum += k == 0 ? current : 2 * current }
         }
         return answer / sum
