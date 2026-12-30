@@ -1,93 +1,9 @@
 [
   {
-    "place": "Sources/Bessel/Bessel.First.swift value arithmetic",
-    "digest": "76f0881de4036322-e0c7da856069babb",
-    "claim": "safe",
-    "reason": "Scalar is a BinaryFloatingPoint, by `First<Scalar: BinaryFloatingPoint & Trigonometry.Circular>`, whose arithmetic rounds or gives infinity and never stops: `4 * (Scalar(n) + 1)` takes every value.",
-    "writer": 9892
-  },
-  {
-    "place": "Sources/Bessel/Bessel.First.swift value arithmetic",
-    "digest": "5e9dac74a4332d93-e0c7da856069babb",
-    "claim": "safe",
-    "reason": "Scalar is a BinaryFloatingPoint, by `First<Scalar: BinaryFloatingPoint & Trigonometry.Circular>`, whose arithmetic rounds or gives infinity and never stops: `Scalar(n) + 1` takes every value.",
-    "writer": 9892
-  },
-  {
-    "place": "Sources/Bessel/Bessel.First.swift zeros arithmetic",
-    "digest": "1506fe823ad28072-e0c7da856069babb",
-    "claim": "safe",
-    "reason": "Scalar is a BinaryFloatingPoint, by `First<Scalar: BinaryFloatingPoint & Trigonometry.Circular>`, whose arithmetic rounds or gives infinity and never stops: `low + 1 / 2` takes every value.",
-    "writer": 9892
-  },
-  {
-    "place": "Sources/Bessel/Bessel.First.swift zeros arithmetic",
-    "digest": "d81ca99f8a3e868b-e0c7da856069babb",
-    "claim": "safe",
-    "reason": "Scalar is a BinaryFloatingPoint, by `First<Scalar: BinaryFloatingPoint & Trigonometry.Circular>`, whose arithmetic rounds or gives infinity and never stops: `low + 1 / 2` takes every value.",
-    "writer": 9892
-  },
-  {
-    "place": "Sources/Bessel/Bessel.First.swift zeros arithmetic",
-    "digest": "e8848346ea3e2db4-e0c7da856069babb",
-    "claim": "safe",
-    "reason": "Scalar is a BinaryFloatingPoint, by `First<Scalar: BinaryFloatingPoint & Trigonometry.Circular>`, whose arithmetic rounds or gives infinity and never stops: `high + 1` takes every value.",
-    "writer": 9892
-  },
-  {
-    "place": "Sources/Bessel/Bessel.First.swift series arithmetic",
-    "digest": "b483baa864fa4c45-83dc9cb8a40ffbde",
-    "claim": "safe",
-    "reason": "Scalar is a BinaryFloatingPoint, by `First<Scalar: BinaryFloatingPoint & Trigonometry.Circular>`, whose arithmetic rounds or gives infinity and never stops: `k += 1` takes every value.",
-    "writer": 9892
-  },
-  {
-    "place": "Sources/Bessel/Bessel.First.swift asymptotic arithmetic",
-    "digest": "53d11fce32c7c0f1-83dc9cb8a40ffbde",
-    "claim": "safe",
-    "reason": "Scalar is a BinaryFloatingPoint, by `First<Scalar: BinaryFloatingPoint & Trigonometry.Circular>`, whose arithmetic rounds or gives infinity and never stops: `Scalar(k) * 8` takes every value.",
-    "writer": 9892
-  },
-  {
-    "place": "Sources/Bessel/Bessel.First.swift asymptotic arithmetic",
-    "digest": "83a43dd86a3a5405-83dc9cb8a40ffbde",
-    "claim": "safe",
-    "reason": "Scalar is a BinaryFloatingPoint, by `First<Scalar: BinaryFloatingPoint & Trigonometry.Circular>`, whose arithmetic rounds or gives infinity and never stops: `1 + 8 * term.magnitude` takes every value.",
-    "writer": 9892
-  },
-  {
-    "place": "Sources/Bessel/Bessel.First.swift asymptotic arithmetic",
-    "digest": "1ea3b0c1cd32ca5a-83dc9cb8a40ffbde",
-    "claim": "safe",
-    "reason": "Scalar is a BinaryFloatingPoint, by `First<Scalar: BinaryFloatingPoint & Trigonometry.Circular>`, whose arithmetic rounds or gives infinity and never stops: `8 * term.magnitude` takes every value.",
-    "writer": 9892
-  },
-  {
-    "place": "Sources/Bessel/Bessel.First.swift forward arithmetic",
-    "digest": "144a29c0e2dc63d5-4f3864e0645296e6",
-    "claim": "safe",
-    "reason": "Scalar is a BinaryFloatingPoint, by `First<Scalar: BinaryFloatingPoint & Trigonometry.Circular>`, whose arithmetic rounds or gives infinity and never stops: `2 * Scalar(k)` takes every value.",
-    "writer": 9892
-  },
-  {
     "place": "Sources/Bessel/Bessel.First.swift backward conversion",
     "digest": "e46355e666d5f383-83dc9cb8a40ffbde",
     "claim": "safe",
     "reason": "`let reach = Swift.min(Swift.max(Double(n), Double(x), 1), 1e15, Double(Int.max / 4))` lies from 1 to Int.max / 4, for value(at:) returns before for an x that is no number, so the sum is a number that fits.",
-    "writer": 9892
-  },
-  {
-    "place": "Sources/Bessel/Bessel.First.swift backward arithmetic",
-    "digest": "9635eb44f33a2365-83dc9cb8a40ffbde",
-    "claim": "safe",
-    "reason": "Scalar is a BinaryFloatingPoint, by `First<Scalar: BinaryFloatingPoint & Trigonometry.Circular>`, whose arithmetic rounds or gives infinity and never stops: `2 * Scalar(k)` takes every value.",
-    "writer": 9892
-  },
-  {
-    "place": "Sources/Bessel/Bessel.First.swift backward arithmetic",
-    "digest": "f91bdeed06086480-83dc9cb8a40ffbde",
-    "claim": "safe",
-    "reason": "Scalar is a BinaryFloatingPoint, by `First<Scalar: BinaryFloatingPoint & Trigonometry.Circular>`, whose arithmetic rounds or gives infinity and never stops: `2 * current` takes every value.",
     "writer": 9892
   }
 ]
